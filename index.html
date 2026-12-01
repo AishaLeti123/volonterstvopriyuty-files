@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волонтеры/приюты</title>
+    <style>
+        /* ===== СБРОС И БАЗОВЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+            line-height: 1.7;
+            background-color: #fff;
+        }
+
+        /* ===== НАВИГАЦИЯ / ХЛЕБНЫЕ КРОШКИ ===== */
+        .breadcrumb {
+            padding: 20px 40px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+            color: #555;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== ШАПКА СТАТЬИ ===== */
+        .article-header {
+            max-width: 800px;
+            margin: 40px auto 0;
+            padding: 0 40px;
+        }
+
+        .article-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .article-meta {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .article-meta .author {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .article-meta .date {
+            color: #999;
+            font-style: italic;
+        }
+
+        .divider {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .divider hr {
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .article-content {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        .article-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        /* ===== ДВА ИЗОБРАЖЕНИЯ РЯДОМ ===== */
+        .images-row {
+            display: flex;
+            gap: 12px;
+            margin: 30px 0;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .images-row img {
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .images-row .img-small {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #7eb8da;
+        }
+
+        .images-row .img-large {
+            width: 320px;
+            height: 320px;
+        }
+
+        /* ===== ЗАГОЛОВОК "КАК ПОМОЧЬ" ===== */
+        .help-section {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        .help-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        /* ===== СПИСОК ===== */
+        .help-list {
+            list-style-type: disc;
+            padding-left: 30px;
+            margin: 20px 0 30px;
+        }
+
+        .help-list li {
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+
+        /* ===== ИКОНКИ (мозг, дом, сердце) ===== */
+        .icons-image {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .icons-image img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* ===== ГАЛЕРЕЯ ===== */
+        .gallery-section {
+            text-align: center;
+            margin: 50px auto;
+            max-width: 800px;
+            padding: 0 40px;
+        }
+
+        .gallery-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        .gallery-container {
+            display: flex;
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .gallery-container img {
+            flex: 1;
+            height: 450px;
+            object-fit: cover;
+            width: 140px;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contacts-section {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        .contacts-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .contacts-list {
+            list-style-type: disc;
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .contacts-list li {
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .contacts-list li strong {
+            color: #1a1a2e;
+        }
+
+        .contacts-sublist {
+            list-style-type: circle;
+            padding-left: 30px;
+            margin-top: 10px;
+        }
+
+        .contacts-sublist li {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        /* ===== ОБНОВЛЕНИЕ СТАТЬИ ===== */
+        .article-updated {
+            max-width: 700px;
+            margin: 40px auto 20px;
+            padding: 0 40px;
+            font-size: 14px;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* ===== КНОПКА SHARE ===== */
+        .share-button {
+            max-width: 700px;
+            margin: 10px auto 40px;
+            padding: 0 40px;
+        }
+
+        .share-button button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            background: #fff;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .share-button button:hover {
+            background: #f5f5f5;
+            border-color: #999;
+        }
+
+        .share-button button svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ===== АВТОР ВНИЗУ ===== */
+        .author-footer {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-footer hr {
+            flex: 1;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        .author-footer .author-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            white-space: nowrap;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            text-align: center;
+            padding: 30px 40px;
+            font-size: 13px;
+            color: #999;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+
+        .site-footer a {
+            color: #999;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 768px) {
+            .article-header h1 {
+                font-size: 30px;
+            }
+
+            .images-row {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .images-row .img-small,
+            .images-row .img-large {
+                width: 100%;
+                max-width: 320px;
+                height: auto;
+            }
+
+            .gallery-container {
+                flex-wrap: wrap;
+            }
+
+            .gallery-container img {
+                height: 200px;
+                width: 50%;
+            }
+
+            .author-footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ХЛЕБНЫЕ КРОШКИ -->
+    <nav class="breadcrumb">
+        <a href="#">Волонтерство/приюты</a>
+    </nav>
+
+    <!-- ШАПКА СТАТЬИ -->
+    <header class="article-header">
+        <h1>Волонтеры/приюты</h1>
+        <div class="article-meta">
+            <span class="author">Летифова Айшат Нусретовна</span>
+            <span class="date"> — September 27, 2026</span>
+        </div>
+    </header>
+
+    <div class="divider">
+        <hr>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="article-content">
+
+        <p>
+            Каждый день десятки хвостатых друзей ждут своего человека. Они верят, что за ними
+            обязательно придут. Давайте подарим им этот шанс вместе.
+        </p>
+
+        <!-- ДВА ИЗОБРАЖЕНИЯ РЯДОМ -->
+        <div class="images-row">
+            <!-- ВСТАВЬТЕ СЮДА картинку котёнка с клубком -->
+            <img src="kitten.jpg.png" alt="Котёнок с клубком" class="img-small">
+            <!-- ВСТАВЬТЕ СЮДА картинку группы людей с собаками -->
+            <img src="volunteers-dogs.jpg.png" alt="Волонтёры с собаками" class="img-large">
+        </div>
+
+        <p>
+            Наш приют — это временный островок безопасности для более чем 200 собак и кошек.
+            Многие из них оказались на улице, кого-то предали бывшие хозяева. Каждый месяц мы
+            лечим, стерилизуем и прививаем десятки животных. На это уходят огромные ресурсы:
+            медикаменты, качественный корм, наполнители и тепло вольеров. Мы справляемся
+            благодаря пожертвованиям, но рук всегда не хватает. Без вашей поддержки этим глазам
+            останется только ждать.
+        </p>
+
+        <!-- КАК ПОМОЧЬ -->
+        <div class="help-section">
+            <h2>Как помочь?</h2>
+        </div>
+
+        <ul class="help-list">
+            <li>покорми</li>
+            <li>приюти</li>
+            <li>расскажи друзьям</li>
+        </ul>
+
+        <!-- ИКОНКИ -->
+        <div class="icons-image">
+            <!-- ВСТАВЬТЕ СЮДА картинку с иконками (мозг, ключ/дом, сердце) -->
+            <img src="icons-help.png" alt="Как помочь - иконки">
+        </div>
+
+    </main>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section class="gallery-section">
+        <h2>Галерея</h2>
+        <div class="gallery-container">
+            <!-- ВСТАВЬТЕ СЮДА 5 картинок животных (собака, рыжий кот, кролик, котёнок, полосатый кот) -->
+            <img src="gallery-animals.jpg.png" alt="Собака">
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contacts-section">
+        <h2>Контакты</h2>
+        <ul class="contacts-list">
+            <li>
+                <strong>Композиция:</strong> Темный или контрастный однотонный фон. Крупные читаемые шрифты.
+            </li>
+            <li>
+                <strong>Данные:</strong>
+                <ul class="contacts-sublist">
+                    <li>📍 Адрес: г. Москва, ул. Звериная, д. 1 (приют «Хвостатый рай»).</li>
+                    <li>📞 Телефон: +7 (495) 000-00-00.</li>
+                    <li>Часы работы: Ежедневно с 10:00 до 20:00.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ОБНОВЛЕНИЕ СТАТЬИ -->
+    <div class="article-updated">
+        <p>This article was updated on December 1, 2026</p>
+    </div>
+
+    <!-- КНОПКА SHARE -->
+    <div class="share-button">
+        <button onclick="shareArticle()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            Share it
+        </button>
+    </div>
+
+    <!-- АВТОР ВНИЗУ -->
+    <div class="author-footer">
+        <hr>
+        <span class="author-name">Летифова Айшат Нусретовна</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        Powered by <a href="https://getpublii.com" target="_blank">Publii</a>
+    </footer>
+
+    <script>
+        function shareArticle() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Волонтеры/приюты',
+                    text: 'Помогите хвостатым друзьям найти дом!',
+                    url: window.location.href
+                });
+            } else {
+                // Копирование ссылки в буфер обмена
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Ссылка скопирована в буфер обмена!');
+                }).catch(() => {
+                    alert('Не удалось скопировать ссылку.');
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>
